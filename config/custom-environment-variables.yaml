@@ -11,3 +11,8 @@ google_api_key : GOOGLE_API_KEY
 repoUrl : GITHUB_REPO_URL
 githubToken : GITHUB_TOKEN
 openAIkey : OPENAI_API_KEY
+mcp_eventsource:
+  host: MCP_SERVER_HOST
+  port: MCP_SERVER_PORT
+  auth:
+    token: MCP_SERVER_JWT_TOKEN

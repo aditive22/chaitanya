@@ -1,3 +1,86 @@
 type: mcp
 name: mcp-eventsource
 version: 1.0.0
+config:
+  host: ${MCP_SERVER_HOST}
+  port: ${MCP_SERVER_PORT}
+  auth:
+    type: jwt
+    token: ${MCP_SERVER_JWT_TOKEN}
+events:
+ mcp.tool.read_file:
+   type: tool
+   params:
+     - name: args
+       required: true
+       schema:
+         type: object
+         properties:
+           file:
+             type: array
+             items:
+               type: object
+               properties:
+                 path:
+                   type: string
+               required:
+                 - path
+   fn: src/functions/mcp_tools/read_file
+
+ mcp.tool.write_to_file:
+   type: tool
+   params:
+     - name: path
+       required: true
+       schema:
+         type: string
+     - name: content
+       required: true
+       schema:
+         type: string
+     - name: line_count
+       required: true
+       schema:
+         type: number
+   fn: src/functions/mcp_tools/write_to_file
+
+ mcp.tool.execute_command:
+   type: tool
+   params:
+     - name: command
+       required: true
+       schema:
+         type: string
+     - name: cwd
+       schema:
+         type: string
+   fn: src/functions/mcp_tools/execute_command
+
+ mcp.tool.switch_mode:
+   type: tool
+   params:
+     - name: mode_slug
+       required: true
+       schema:
+         type: string
+     - name: reason
+       schema:
+         type: string
+   fn: src/functions/mcp_tools/switch_mode
+
+ mcp.tool.use_mcp_tool:
+   type: tool
+   params:
+     - name: server_name
+       required: true
+       schema:
+         type: string
+     - name: tool_name
+       required: true
+       schema:
+         type: string
+     - name: arguments
+       required: true
+       schema:
+         type: object
+   fn: src/functions/mcp_tools/use_mcp_tool
